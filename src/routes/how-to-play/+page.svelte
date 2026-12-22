@@ -27,4 +27,4 @@
 	and press <kbd>Escape</kbd> to go back to the menu.
 </p>
 
-<p><a href="/play">Start playing</a> · <a href="/">Back to the home page</a></p>
+<p><a href="/play">Start playing</a></p>
