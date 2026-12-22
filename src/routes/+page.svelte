@@ -11,7 +11,7 @@
 
 <section>
 	<h2>Easy board</h2>
-	<ScoreTable scores={data.easy} />
+	<ScoreTable scores={data.easy} highlight={data.player} />
 	<p><a href="/scores/easy">All easy scores</a></p>
 </section>
 
@@ -20,7 +20,7 @@
 	{#await data.hard}
 		<p class="muted">Loading scores...</p>
 	{:then scores}
-		<ScoreTable {scores} />
+		<ScoreTable {scores} highlight={data.player} />
 		<p><a href="/scores/hard">All hard scores</a></p>
 	{:catch}
 		<p class="muted">The hard board could not be loaded. Try again in a moment.</p>

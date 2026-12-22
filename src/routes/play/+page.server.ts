@@ -1,11 +1,16 @@
 import { isBoard, MAX_PLAYER_LENGTH } from '#lib';
 import { addScore, ApiError } from '#lib/server/api.js';
+import { getPlayer, setPlayer } from '#lib/server/player.js';
 import { fail } from '@sveltejs/kit';
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = ({ cookies }) => {
+	return { player: getPlayer(cookies) };
+};
 
 export const actions = {
 	// <form method="POST" action="?/submit"> in the win dialog sends the score here.
-	submit: async ({ request, fetch }) => {
+	submit: async ({ request, cookies, fetch }) => {
 		const form = await request.formData();
 		const player = String(form.get('player') ?? '').trim();
 		const board = String(form.get('board') ?? '');
@@ -31,6 +36,7 @@ export const actions = {
 
 		try {
 			const saved = await addScore(fetch, { player, board, moves, seconds });
+			setPlayer(cookies, player);
 			return { saved };
 		} catch (err) {
 			if (err instanceof ApiError) {

@@ -16,7 +16,7 @@
 	{/each}
 </p>
 
-<ScoreTable scores={data.scores} />
+<ScoreTable scores={data.scores} highlight={data.player} />
 
 <style>
 	.limits {

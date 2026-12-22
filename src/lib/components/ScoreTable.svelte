@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { formatTime, type Score } from '#lib';
 
-	let { scores }: { scores: Score[] } = $props();
+	let { scores, highlight }: { scores: Score[]; highlight?: string } = $props();
 </script>
 
 {#if scores.length === 0}
@@ -19,7 +19,7 @@
 		</thead>
 		<tbody>
 			{#each scores as score, i (score.id)}
-				<tr>
+				<tr class={{ mine: score.player === highlight }}>
 					<td class="num">{i + 1}</td>
 					<td>{score.player}</td>
 					<td class="num">{score.moves}</td>
@@ -33,5 +33,9 @@
 <style>
 	.empty {
 		color: var(--muted);
+	}
+
+	tr.mine td {
+		font-weight: 700;
 	}
 </style>

@@ -4,7 +4,7 @@
 	import { MAX_PLAYER_LENGTH, type Score } from '#lib';
 	import type { FinishedGame } from '#lib/game/game.svelte.js';
 
-	let { game }: { game: FinishedGame } = $props();
+	let { game, player }: { game: FinishedGame; player: string } = $props();
 
 	// Each win gets a fresh form, so this component keeps its own result
 	// instead of using the page's `form` prop, which belongs to the last submit.
@@ -23,6 +23,9 @@
 			if (result.type === 'success') {
 				saved = result.data?.saved ?? null;
 				problem = null;
+				// Load the page data again, so the next win's form has the name
+				// from the new cookie. reset: false leaves the fields alone.
+				await update({ reset: false });
 			} else if (result.type === 'failure') {
 				problem = result.data ?? null;
 			} else {
@@ -51,6 +54,7 @@
 			<input
 				id="player"
 				name="player"
+				value={player}
 				required
 				maxlength={MAX_PLAYER_LENGTH}
 				autocomplete="nickname"
