@@ -34,6 +34,19 @@ export async function topScores(fetch: Fetch, board: Board, limit = 10): Promise
 	return (body as { scores: Score[] }).scores;
 }
 
+/** Saves a score. The API checks it; a refusal becomes an ApiError. */
+export async function addScore(
+	fetch: Fetch,
+	score: { player: string; board: Board; moves: number; seconds: number }
+): Promise<Score> {
+	const body = await call(fetch, new URL('/scores', API_URL), {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(score)
+	});
+	return body as Score;
+}
+
 async function call(fetch: Fetch, url: URL, init: RequestInit): Promise<unknown> {
 	let response: Response;
 	try {

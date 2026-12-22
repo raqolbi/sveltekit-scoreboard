@@ -8,6 +8,9 @@ export const MISMATCH_DELAY = 800;
 
 export type Status = 'ready' | 'playing' | 'won';
 
+/** A won game, as the win dialog hands it to the page around the game. */
+export type FinishedGame = { level: Level; moves: number; seconds: number };
+
 export class MemoryGame {
   readonly level: Level;
 

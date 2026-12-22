@@ -1,17 +1,20 @@
 <!-- The whole game, from the Svelte 5 series. It owns the state that several parts share
-     (the current game, the chosen board, the best scores) and decides which screen to show. -->
+     (the current game, the chosen board, the best scores) and decides which screen to show.
+     The site adds one thing: an `afterWin` snippet, shown in the win dialog. -->
 <script lang="ts">
   import { loadBest, saveBest, type BestScores } from './best-scores';
   import Board from './Board.svelte';
   import { LEVELS, type Level } from './deck';
-  import { MemoryGame } from './game.svelte';
+  import { MemoryGame, type FinishedGame } from './game.svelte';
+  import type { Snippet } from 'svelte';
   import { setTexts, TEXTS, type Lang } from './i18n';
   import Menu from './Menu.svelte';
   import Modal from './Modal.svelte';
   import Stats from './Stats.svelte';
 
-  // Whoever places the game on a page can choose its language: <Game lang="id" />.
-  let { lang = 'en' }: { lang?: Lang } = $props();
+  // Whoever places the game on a page can choose its language: <Game lang="id" />,
+  // and add something to the win dialog with an `afterWin` snippet.
+  let { lang = 'en', afterWin }: { lang?: Lang; afterWin?: Snippet<[FinishedGame]> } = $props();
 
   const t = $derived(TEXTS[lang]);
   setTexts(() => t);
@@ -99,6 +102,7 @@
           {#if newRecord}
             <p class="record">{t.newRecord}</p>
           {/if}
+          {@render afterWin?.({ level: game.level, moves: game.moves, seconds: game.seconds })}
 
           {#snippet actions()}
             <!-- {@attach} runs a function on the real element once it is on the page:
