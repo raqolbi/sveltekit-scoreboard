@@ -5,6 +5,7 @@ The website for the memory card game, built step by step in the series
 
 ```sh
 npm install
+cp .env.example .env   # the address of the Go API
 npm run dev
 ```
 

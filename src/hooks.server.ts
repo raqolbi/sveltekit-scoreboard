@@ -2,7 +2,7 @@
 // `handleFetch` each call the server makes with `fetch`, and `handleError`
 // every unexpected error.
 import { building } from '$app/env';
-import { API_URL } from '#lib/server/api.js';
+import { SCOREBOARD_API_URL } from '$app/env/private';
 import type { Handle, HandleFetch, HandleServerError } from '@sveltejs/kit/hooks';
 
 const validRequestId = /^[A-Za-z0-9._-]{8,64}$/;
@@ -41,7 +41,7 @@ export const handleFetch: HandleFetch = async ({ event, request, fetch }) => {
 	// Calls to the Go API carry the same request ID, so one ID finds the log
 	// lines of both servers, and the player's own address, so the API's limit
 	// on scores per address applies per player and not to the whole site.
-	if (new URL(request.url).origin === API_URL) {
+	if (new URL(request.url).origin === SCOREBOARD_API_URL) {
 		request.headers.set('x-request-id', event.locals.requestId);
 		request.headers.set('x-forwarded-for', event.getClientAddress());
 	}

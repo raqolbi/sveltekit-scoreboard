@@ -2,6 +2,7 @@
 // only: the folder name `server` makes SvelteKit refuse to send it to the
 // browser, so the API's address never leaves the server.
 
+import { SCOREBOARD_API_URL } from '$app/env/private';
 import { error } from '@sveltejs/kit';
 import type { Board, Score } from '#lib';
 
@@ -18,15 +19,11 @@ export class ApiError extends Error {
 	}
 }
 
-// The Go API from the "Go from Scratch" series, running on your computer.
-// Part 15 moves this address into a setting.
-export const API_URL = 'http://localhost:8080';
-
 type Fetch = typeof fetch;
 
 /** The best scores of one board, best first. */
 export async function topScores(fetch: Fetch, board: Board, limit = 10): Promise<Score[]> {
-	const url = new URL('/scores', API_URL);
+	const url = new URL('/scores', SCOREBOARD_API_URL);
 	url.searchParams.set('board', board);
 	url.searchParams.set('limit', String(limit));
 
@@ -39,7 +36,7 @@ export async function addScore(
 	fetch: Fetch,
 	score: { player: string; board: Board; moves: number; seconds: number }
 ): Promise<Score> {
-	const body = await call(fetch, new URL('/scores', API_URL), {
+	const body = await call(fetch, new URL('/scores', SCOREBOARD_API_URL), {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(score)
