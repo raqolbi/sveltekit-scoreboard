@@ -1,3 +1,8 @@
+<svelte:head>
+	<title>How to play · Memory Match</title>
+	<meta name="description" content="The rules of Memory Match and how the scoreboard ranks players." />
+</svelte:head>
+
 <h1>How to play</h1>
 
 <p>

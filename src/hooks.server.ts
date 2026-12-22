@@ -1,6 +1,7 @@
 // Hooks run on the server for every request. `handle` wraps each request,
 // `handleFetch` each call the server makes with `fetch`, and `handleError`
 // every unexpected error.
+import { building } from '$app/env';
 import { API_URL } from '#lib/server/api.js';
 import type { Handle, HandleFetch, HandleServerError } from '@sveltejs/kit/hooks';
 
@@ -18,6 +19,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	response.headers.set('x-content-type-options', 'nosniff');
 	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
 	response.headers.set('x-frame-options', 'DENY');
+
+	// `npm run build` also runs this to prerender pages; those need no log line.
+	if (building) return response;
 
 	console.log(
 		JSON.stringify({

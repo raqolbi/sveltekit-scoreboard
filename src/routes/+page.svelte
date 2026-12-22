@@ -5,6 +5,11 @@
 	let { data }: PageProps = $props();
 </script>
 
+<svelte:head>
+	<title>Memory Match</title>
+	<meta name="description" content="Play Memory Match and see the best scores of every player." />
+</svelte:head>
+
 <h1>Memory Match</h1>
 <p>Flip the cards, find every pair, and get your name on the board.</p>
 <p><a class="button" href="/play">Play now</a></p>

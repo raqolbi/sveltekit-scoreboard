@@ -6,6 +6,10 @@
 	let { data }: PageProps = $props();
 </script>
 
+<svelte:head>
+	<title>Play · Memory Match</title>
+</svelte:head>
+
 <Game>
 	{#snippet afterWin(game)}
 		<SubmitScore {game} player={data.player} />

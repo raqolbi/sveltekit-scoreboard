@@ -7,6 +7,11 @@
 	const title = $derived(data.board === 'easy' ? 'Easy board' : 'Hard board');
 </script>
 
+<svelte:head>
+	<title>{title} · Memory Match</title>
+	<meta name="description" content="The best {data.board} scores in Memory Match." />
+</svelte:head>
+
 <h1>{title}</h1>
 
 <p class="limits">
