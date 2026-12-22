@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ScoreTable from '#lib/components/ScoreTable.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -7,4 +8,26 @@
 </script>
 
 <h1>{title}</h1>
-<p>The best {data.board} scores will be listed here.</p>
+
+<p class="limits">
+	Show:
+	{#each data.limits as limit (limit)}
+		<a href="?limit={limit}" aria-current={limit === data.limit ? 'true' : undefined}>{limit}</a>
+	{/each}
+</p>
+
+<ScoreTable scores={data.scores} />
+
+<style>
+	.limits {
+		display: flex;
+		gap: 0.75rem;
+		color: var(--muted);
+	}
+
+	.limits a[aria-current] {
+		color: var(--text);
+		font-weight: 700;
+		text-decoration: none;
+	}
+</style>
