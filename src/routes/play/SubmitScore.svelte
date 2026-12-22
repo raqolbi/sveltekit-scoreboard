@@ -1,7 +1,7 @@
 <!-- The form in the win dialog that puts a finished game on the scoreboard. -->
 <script lang="ts">
 	import { enhance, type SubmitFunction } from '$app/forms';
-	import type { Score } from '#lib';
+	import { MAX_PLAYER_LENGTH, type Score } from '#lib';
 	import type { FinishedGame } from '#lib/game/game.svelte.js';
 
 	let { game }: { game: FinishedGame } = $props();
@@ -9,7 +9,7 @@
 	// Each win gets a fresh form, so this component keeps its own result
 	// instead of using the page's `form` prop, which belongs to the last submit.
 	let saved = $state<Score | null>(null);
-	type Problem = { message: string };
+	type Problem = { player: string; field?: string; message: string };
 	let problem = $state<Problem | null>(null);
 	let sending = $state(false);
 
@@ -52,12 +52,15 @@
 				id="player"
 				name="player"
 				required
+				maxlength={MAX_PLAYER_LENGTH}
 				autocomplete="nickname"
+				aria-invalid={problem?.field === 'player' ? 'true' : undefined}
+				aria-describedby={problem ? 'submit-problem' : undefined}
 			/>
 			<button type="submit" disabled={sending}>{sending ? 'Saving...' : 'Save score'}</button>
 		</div>
 		{#if problem}
-			<p class="problem" role="alert">{problem.message}</p>
+			<p id="submit-problem" class="problem" role="alert">{problem.message}</p>
 		{/if}
 	</form>
 {/if}
