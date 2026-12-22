@@ -1,2 +1,5 @@
-<h1>Play</h1>
-<p>The game will be here soon.</p>
+<script lang="ts">
+	import Game from '#lib/game/Game.svelte';
+</script>
+
+<Game />
