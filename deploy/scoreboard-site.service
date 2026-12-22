@@ -1,0 +1,24 @@
+# systemd unit for the site. Copy to /etc/systemd/system/scoreboard-site.service, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now scoreboard-site
+[Unit]
+Description=Scoreboard site (SvelteKit)
+After=network-online.target scoreboard.service
+Wants=network-online.target
+
+[Service]
+User=scoreboard-site
+Group=scoreboard-site
+WorkingDirectory=/opt/scoreboard-site
+ExecStart=/usr/bin/node build
+EnvironmentFile=/etc/scoreboard-site/env
+Restart=on-failure
+RestartSec=2
+
+# Limit what the program can touch, in case it is ever broken into.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

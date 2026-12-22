@@ -1,0 +1,14 @@
+# Caddy gets and renews the HTTPS certificate by itself and passes requests on
+# to the site on 127.0.0.1:3000. Replace the address with your own domain.
+# This block can sit in the same Caddyfile as the API's block.
+play.example.com {
+	encode zstd gzip
+	# The site sets these itself on the pages it draws; Caddy adds them to the
+	# ready-made files too (the prerendered page, scripts, the icon).
+	header {
+		?X-Content-Type-Options nosniff
+		?X-Frame-Options DENY
+		?Referrer-Policy strict-origin-when-cross-origin
+	}
+	reverse_proxy 127.0.0.1:3000
+}

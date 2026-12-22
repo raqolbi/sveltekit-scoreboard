@@ -7,7 +7,7 @@ export default defineConfig({
 	// Results in the terminal, plus an HTML report in playwright-report/
 	// (`npx playwright show-report` opens it; GitHub keeps it when a test fails).
 	reporter: [['list'], ['html', { open: 'never' }]],
-	// Two servers: the fake API, then the built site (in preview mode) pointed at it.
+	// Two servers: the fake API, then the built site pointed at it.
 	webServer: [
 		{
 			command: 'node tests/fake-api.ts',
@@ -15,9 +15,13 @@ export default defineConfig({
 			env: { PORT: '8099' }
 		},
 		{
-			command: 'npm run build && npm run preview',
+			command: 'npm run build && node build',
 			port: 4173,
-			env: { SCOREBOARD_API_URL: 'http://127.0.0.1:8099' }
+			env: {
+				PORT: '4173',
+				ORIGIN: 'http://localhost:4173',
+				SCOREBOARD_API_URL: 'http://127.0.0.1:8099'
+			}
 		}
 	]
 });
