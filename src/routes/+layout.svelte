@@ -2,7 +2,7 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -30,6 +30,11 @@
 		{/each}
 	</nav>
 </header>
+
+<!-- A thin bar while the next page is loading. -->
+{#if navigating.to}
+	<div class="loading" role="progressbar" aria-label="Loading"></div>
+{/if}
 
 <main>
 	{@render children()}
@@ -76,6 +81,15 @@
 		text-decoration-color: var(--accent);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.3em;
+	}
+
+	.loading {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 3px;
+		width: 100%;
+		background: var(--accent);
 	}
 
 	main {

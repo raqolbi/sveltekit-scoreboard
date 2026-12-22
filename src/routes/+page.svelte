@@ -17,13 +17,23 @@
 
 <section>
 	<h2>Hard board</h2>
-	<ScoreTable scores={data.hard} />
-	<p><a href="/scores/hard">All hard scores</a></p>
+	{#await data.hard}
+		<p class="muted">Loading scores...</p>
+	{:then scores}
+		<ScoreTable {scores} />
+		<p><a href="/scores/hard">All hard scores</a></p>
+	{:catch}
+		<p class="muted">The hard board could not be loaded. Try again in a moment.</p>
+	{/await}
 </section>
 
 <style>
 	section {
 		margin-top: 2rem;
+	}
+
+	.muted {
+		color: var(--muted);
 	}
 
 	.button {

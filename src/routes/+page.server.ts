@@ -2,10 +2,12 @@ import { asPageError, topScores } from '#lib/server/api.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ fetch }) => {
-	// Start both requests at once and wait for both.
-	const [easy, hard] = await Promise.all([
-		topScores(fetch, 'easy', 5),
-		topScores(fetch, 'hard', 5)
-	]).catch(asPageError);
+	// Start both requests at once. The easy board is awaited, so it is in the first
+	// HTML; the hard board is returned as a promise and streams in when it is ready.
+	const hard = topScores(fetch, 'hard', 5);
+	hard.catch(() => {}); // its error is shown on the page, so don't report it twice
+
+	const easy = await topScores(fetch, 'easy', 5).catch(asPageError);
+
 	return { easy, hard };
 };
