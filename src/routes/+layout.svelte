@@ -10,6 +10,8 @@
 	const links = [
 		{ href: '/', label: 'Home' },
 		{ href: '/play', label: 'Play' },
+		{ href: '/scores/easy', label: 'Easy board' },
+		{ href: '/scores/hard', label: 'Hard board' },
 		{ href: '/how-to-play', label: 'How to play' }
 	];
 </script>
