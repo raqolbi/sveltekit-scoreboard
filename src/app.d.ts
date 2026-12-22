@@ -1,9 +1,14 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
 declare global {
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
+		// Every error also has `status` and `message`.
+		interface Error {
+			/** Shown on the error page, so a player can quote it. */
+			requestId?: string;
+		}
+		interface Locals {
+			requestId: string;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}

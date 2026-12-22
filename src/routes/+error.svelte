@@ -9,4 +9,14 @@
 
 <h1>{page.status === 404 ? 'Page not found' : 'Something went wrong'}</h1>
 <p>{page.error?.message}</p>
+{#if page.error?.requestId}
+	<p class="id">Request ID: <code>{page.error.requestId}</code></p>
+{/if}
 <p><a href="/">Back to the home page</a></p>
+
+<style>
+	.id {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>
