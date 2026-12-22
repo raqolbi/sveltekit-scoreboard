@@ -18,6 +18,8 @@
 
 <ScoreTable scores={data.scores} highlight={data.player} />
 
+<p><a href="/scores/{data.board}.csv" download>Download as CSV</a></p>
+
 <style>
 	.limits {
 		display: flex;
